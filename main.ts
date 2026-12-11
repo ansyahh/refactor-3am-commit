@@ -20,6 +20,10 @@ if (message.length > 160) {
 if (/[\r\n]/.test(message)) {
   throw new Error("commit message must stay on one line");
 }
+// One sentence only: a single full stop, and it closes the line.
+if (!message.endsWith(".") || message.slice(0, -1).includes(".")) {
+  throw new Error("commit message must be exactly one sentence");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
